@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Choice Meal Picker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top-bar">
+      <h1 id="main-heading">What’s for Dinner?</h1>
+      <button id="fallback-btn" class="btn-ghost" type="button">🆘 Emergency Backup</button>
+    </header>
+
+    <!-- STATE 1: PICK -->
+    <section id="step-pick" class="card-panel">
+      <p class="label">1. Which meal is this?</p>
+      <div class="pill-group" role="group" aria-label="Meal type">
+        <button class="meal-type-pill" data-meal="breakfast" type="button">🥞 Breakfast</button>
+        <button class="meal-type-pill" data-meal="lunch" type="button">🥪 Lunch</button>
+        <button class="meal-type-pill active" data-meal="dinner" type="button">🍽️ Dinner</button>
+      </div>
+
+      <p class="label">2. How much energy do you have?</p>
+      <div class="pill-group" role="group" aria-label="Energy level">
+        <button class="energy-pill active" data-energy="zero" type="button">🪫 Zero Energy</button>
+        <button class="energy-pill" data-energy="quick" type="button">⚡ Quickest</button>
+        <button class="energy-pill" data-energy="normal" type="button">🍳 Normal</button>
+      </div>
+
+      <p class="label">3. Pick 1 ingredient you already have:</p>
+      <form id="search-form" class="search-row">
+        <input
+          id="ingredient-input"
+          type="text"
+          placeholder="e.g., eggs, chicken, oats..."
+          autocomplete="off"
+        />
+        <button class="btn-primary" type="submit">Find 3</button>
+      </form>
+
+      <div class="divider"><span>or skip thinking</span></div>
+      <button id="surprise-btn" class="btn-secondary full-width" type="button">🎲 Surprise Me (3 Random)</button>
+      <p id="status-msg" class="status-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- STATE 2: CHOOSE (MAX 3 CARDS) -->
+    <section id="step-choose" class="hidden">
+      <div class="section-header">
+        <button id="back-to-pick-btn" class="btn-ghost" type="button">← Change Input</button>
+        <div class="badge-group">
+          <span id="meal-badge" class="badge"></span>
+          <span id="energy-badge" class="badge"></span>
+        </div>
+      </div>
+
+      <div id="meals-grid" class="meals-grid"></div>
+
+      <button id="spin-again-btn" class="btn-secondary full-width" type="button">🔄 Spin Again (3 New)</button>
+    </section>
+
+    <!-- STATE 3: COOK (DISTRACTION-FREE) -->
+    <section id="step-cook" class="card-panel hidden">
+      <button id="back-to-choose-btn" class="btn-ghost" type="button">← Pick Something Else</button>
+      <h2 id="cook-title"></h2>
+      <img id="cook-img" src="" alt="" class="cook-hero" />
+
+      <h3>Ingredients (tap to check off)</h3>
+      <ul id="cook-ingredients" class="checklist"></ul>
+
+      <h3>Steps</h3>
+      <ol id="cook-steps" class="steps-list"></ol>
+    </section>
+
+    <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-dialog-title">
+      <form id="backup-form">
+        <h2 id="backup-dialog-title">Emergency backup</h2>
+        <label id="backup-label" for="backup-input">Your backup meal</label>
+        <input id="backup-input" type="text" required maxlength="120" />
+        <div class="backup-dialog-actions">
+          <button id="cancel-backup-btn" class="btn-ghost" type="button">Cancel</button>
+          <button class="btn-primary" type="submit">Save and continue</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
